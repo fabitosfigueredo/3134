@@ -1,0 +1,5 @@
+sentido,tipo_dia,inicio,fim,intervalo_programado_min
+todos,util,05:00,09:00,8
+todos,util,09:00,16:00,12
+todos,util,16:00,20:00,8
+todos,util,20:00,23:59,15

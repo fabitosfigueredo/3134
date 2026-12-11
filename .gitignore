@@ -1,0 +1,71 @@
+# ============================================================
+#  Monitor Linha 3134 — .gitignore
+# ============================================================
+
+# ---------- Segredos (NUNCA versionar) ----------
+.env
+.env.*
+!.env.exemplo
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# ---------- Dados coletados e gerados ----------
+# Banco SQLite (inclui os arquivos -wal/-shm do modo WAL), relatórios da
+# descoberta, fotos das ocorrências de campo e backups. Ficam só na máquina/VM.
+dados/*
+!dados/.gitkeep
+backups/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.gz
+*.db
+
+# Relatórios exportados pelo painel (podem ter dados de campo)
+linha3134_*.xlsx
+~$*.xlsx
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+# Ambiente virtual criado na própria raiz do projeto (python -m venv .) — layout do Windows e do Linux
+/pyvenv.cfg
+/Lib/
+/Scripts/
+/Include/
+/share/
+/etc/
+/lib/
+/lib64
+/bin/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# ---------- Streamlit ----------
+# (config.toml do Streamlit, se você criar um, pode ser versionado;
+#  só o secrets.toml acima fica de fora)
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- Editores e sistema ----------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Pacotes ----------
+*.zip

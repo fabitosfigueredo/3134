@@ -1,0 +1,89 @@
+# Configuração do Monitor da Linha 3134
+# Credenciais NÃO ficam aqui: vão no arquivo .env (veja .env.exemplo)
+
+[api]
+# "apilib"  = Olho Vivo pela vitrine de APIs da Prefeitura (APILIB_CONSUMER_KEY / APILIB_CONSUMER_SECRET)
+# "sptrans" = acesso direto com o token da SPTrans (SPTRANS_TOKEN)
+modo = "apilib"
+timeout_s = 15
+# usado só no modo "sptrans"
+base_url = "https://api.olhovivo.sptrans.com.br/v2.1"
+
+[apilib]
+# Endpoint de produção informado na página da API "OlhoVivo - v2.1" na APILIB
+base_url = "https://gateway.apilib.prefeitura.sp.gov.br/sptrans/olhovivo/v2.1"
+# Padrão do WSO2 (plataforma da APILIB). Se o descobrir.py acusar erro no token,
+# confira a URL do token na aba "Chaves de Produção" da sua aplicação.
+token_url = "https://gateway.apilib.prefeitura.sp.gov.br/token"
+# Se as chamadas pelo gateway responderem "Authorization has been denied", o backend ainda
+# exige o login da SPTrans: mude para true e coloque também SPTRANS_TOKEN no .env.
+login_olhovivo = false
+
+[linha]
+letreiro = "3134"
+# Segunda parte do letreiro (10 = linha base). Deixe [] para aceitar todas as variantes.
+tipos_linha = [10]
+
+[coleta]
+intervalo_s = 30
+banco = "dados/linha3134.sqlite"
+reautenticar_a_cada_min = 60
+# Guarda o JSON original de cada resposta (comprimido) para auditoria
+guardar_resposta_bruta = true
+
+[ponto_controle]
+nome = "Rua Vila Prudente, 27 (oposto)"
+# Preencha após a Etapa 1 (python descobrir.py) ou com as coordenadas do Google Maps.
+# Também pode ser definido com: python descobrir.py --definir-ponto LAT,LON
+latitude = 0.0
+longitude = 0.0
+raio_m = 120
+
+[terminal]
+nome = "Terminal Metrô Tamanduateí"
+# Coordenada aproximada — VALIDAR na Etapa 1
+latitude = -23.5932
+longitude = -46.5893
+raio_m = 200
+# A partir de quantos veículos simultâneos a concentração é destacada
+limiar_concentracao = 4
+# Posições mais antigas que isso (em relação à coleta) são marcadas como "posição antiga"
+posicao_antiga_min = 10
+
+[analise]
+# Janela padrão para considerar dois ônibus "agrupados" (minutos)
+janela_agrupamento_min = 3
+# Janelas avaliadas em paralelo (exigência 8.7 da especificação)
+janelas_teste_min = [2, 3, 5, 10]
+# Intervalo a partir do qual o período é destacado como "sem atendimento" (minutos)
+limiar_sem_atendimento_min = 20
+# Buraco entre coletas bem-sucedidas que caracteriza lacuna de coleta (segundos)
+lacuna_coleta_s = 120
+# Detecções do mesmo veículo/sentido dentro desta janela contam como uma só passagem
+janela_mesma_visita_s = 600
+# Trechos de trajetória com mais tempo ou distância que isso não são interpolados
+max_gap_trajetoria_s = 300
+max_salto_m = 2500
+# Abaixo deste número de intervalos o indicador é marcado como "amostra insuficiente"
+amostra_minima = 30
+
+# Faixas horárias (configuráveis). Faixas podem atravessar a meia-noite.
+[[faixas]]
+nome = "Pico da manhã"
+inicio = "05:00"
+fim = "09:00"
+
+[[faixas]]
+nome = "Entre-pico"
+inicio = "09:00"
+fim = "16:00"
+
+[[faixas]]
+nome = "Pico da tarde"
+inicio = "16:00"
+fim = "20:00"
+
+[[faixas]]
+nome = "Noturno"
+inicio = "20:00"
+fim = "05:00"
